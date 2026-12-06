@@ -27,7 +27,8 @@ a guess.
 
 4. **Git warned about LF → CRLF on every file** at the first commit on Windows.
    Harmless, but noisy and a source of whole-file diffs across machines.
-   → Candidate: add a `.gitattributes` (`* text=auto eol=lf`) to the template.
+   → Added `.gitattributes` (`* text=auto eol=lf`) to this repository and to
+   the template.
 
 ## 2026-09-19 — Azuki, first documentation review
 

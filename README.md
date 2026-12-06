@@ -8,6 +8,52 @@ mechanically instead of trusting agents to remember.
 It is for heavy, long-running projects. It is deliberately too much structure
 for small scripts.
 
+## The problem
+
+AI coding agents are fast at the start of a project and get worse as it grows.
+Each session starts with no memory, so the agent either reads the whole
+repository (more tokens every week, and details still slip through) or guesses.
+Over many sessions the same fact ends up written in three places, two of them
+stale; status notes say "implemented" for code that is a stub; documents point
+to files that no longer exist; and rules written for one tool are invisible in
+another. Asking the agent to "be tidy" works most of the time, which is not
+enough when there are hundreds of sessions.
+
+## The approach
+
+- **One home per fact.** Every kind of information (rules, status, handoff,
+  architecture, decisions) has exactly one owning file. Other files link to it
+  instead of copying it, so nothing can silently go stale.
+- **Progressive reading.** An agent starts from a short rule file and a
+  handoff note, then reads only what the task touches. Context cost stays
+  roughly flat as the project grows, instead of growing with it.
+- **Enforcement, not just instructions.** Concrete if-then triggers, copied
+  templates, a `/handoff` skill, and a stop hook that runs a checker
+  (`check_docs.py`) and sends the agent back to fix what it broke.
+- **Rules backed by evidence.** Every rule in [`LESSONS.md`](LESSONS.md) traces
+  to a failure observed in a real agent-built project. A rule without a lesson
+  is a guess.
+
+### Example: what the checker catches
+
+On a real prototype (Azuki, a companion chatbot an agent built in minutes),
+the documentation review found implementation status written in two places,
+a `docs/design/` folder referenced four times that did not exist, and a root
+file missing from the documentation map. Each of these is now a mechanical
+check. In a small demo project seeded with the same mistakes, the checker
+reports:
+
+```text
+$ python tools/check_docs.py
+Documentation check found 3 problem(s):
+- docs/architecture.md:36: mentions missing path `docs/design/memory.md`
+- src/memory/README.md:3: status word 'not implemented' in a module README; implementation status belongs only in CURRENT_VERSION.md
+- README.md documentation map does not mention persona.txt
+```
+
+Run as a stop hook, this report goes back to the agent, which fixes the
+problems before the session ends.
+
 ## What is in here
 
 | Path | Purpose |
@@ -62,7 +108,7 @@ project's `AGENTS.md` still applies, but the constitution is not visible.
 
 1. Copy the **contents** of `project-template/` (not the folder itself, and
    nothing else from this repository) into the new project folder, including
-   the hidden `.claude/` and `.gitignore`. `AGENTS.md`, `CLAUDE.md`, and
+   the hidden `.claude/`, `.gitignore`, and `.gitattributes`. `AGENTS.md`, `CLAUDE.md`, and
    `.claude/` must sit directly in the folder you open Claude Code in, or none
    of the rules, hook, or skill load. Do not copy `user-level/`, `LESSONS.md`,
    or this README into a project. Name the folder after the project, not a
@@ -99,3 +145,7 @@ When a rule fails or a new failure appears in a real project, add an entry to
 `LESSONS.md` first, then change the rule or the checker here, bump the version
 in `constitution.md` and `AGENTS.md`, and reinstall. Projects record which
 version they started from in the first line of their `AGENTS.md`.
+
+## License
+
+[MIT](LICENSE)

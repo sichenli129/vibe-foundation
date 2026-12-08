@@ -54,6 +54,30 @@ Documentation check found 3 problem(s):
 Run as a stop hook, this report goes back to the agent, which fixes the
 problems before the session ends.
 
+## Used in practice: amberMemory
+
+[amberMemory](https://github.com/sichenli129/amberMemory) is a personal
+long-term memory server for AI agents (MCP server, SQLite store, desktop
+control UI), about 300 files, built with Claude Code from 2026-11-17 on top of
+these ideas. It is an adaptation, not a copy of the template, and the
+differences are lessons in their own right (see [`LESSONS.md`](LESSONS.md)).
+
+| Idea from vibe-foundation | How amberMemory applies it |
+| --- | --- |
+| Progressive reading | `CLAUDE.md` is a one-page map with a binding reading rule: read it, then only the map of the area the task touches, then only the files that map points to |
+| One home per fact | Every folder has its own map (a `README.md`, or a package's `__init__.py` docstring); maps link to each other and never copy |
+| Enforcement, not just instructions | `tests/test_code_maps.py` fails the suite on a file over 400 lines, a file missing from its folder's map, or a module without a docstring; `tests/test_boundaries.py` checks what may import what |
+| Honest verification | The README separates measured results (on synthetic data) from known limits |
+| Secrets and runtime data out of the repo | Runtime data lives in a separate folder; tests use temporary folders only |
+| Design records separate from code | `design/` holds the plan, approved design, settled topics and an "as built" record per milestone |
+
+Checked on 2026-12-08: the structure and boundary tests (534 tests, including
+the store's own suite) pass, and the largest code file is 383 lines.
+
+What it does not use: `AGENTS.md`, `CURRENT_VERSION.md`, the handoff file,
+`check_docs.py`, and the `/handoff` skill. Its status lives in a short section
+of `CLAUDE.md` instead.
+
 ## What is in here
 
 | Path | Purpose |

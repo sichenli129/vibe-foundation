@@ -4,6 +4,37 @@ Each entry: what went wrong, where, and the rule or check it produced. Newest
 first. This log is the evidence behind the rules; a rule without a lesson is
 a guess.
 
+## 2026-12-08 — amberMemory, first large project on these ideas
+
+amberMemory (a memory server for agents, about 300 files) was built on
+vibe-foundation's ideas rather than its template files. Reviewing it after
+four milestones found:
+
+1. **Per-folder maps scaled better than one central map.** A single
+   documentation map in `README.md` would have grown with every file. Instead,
+   each folder carries a short map (a `README.md`, or an `__init__.py`
+   docstring) with one line per file, and the root `CLAUDE.md` only maps areas.
+   An agent reads the root map, then one area map, then the files it names.
+   → Candidate for the template: per-folder maps, with the root map listing
+   areas only.
+
+2. **Code structure needed enforcement too, not only documentation.** Long
+   functions had to be split, and folder maps fell behind the code until they
+   were completed in a dedicated pass.
+   A test (`test_code_maps.py`) now fails on files over 400 lines, unmapped
+   files, and modules without docstrings, and it runs with the normal test
+   suite, so it cannot be skipped.
+   → Candidate for `check_docs.py` (or a sibling checker): file-size limit,
+   "every file is on its folder's map", and "every module has a docstring".
+
+3. **The template's file set was not adopted whole.** The project used a
+   single `CLAUDE.md` with a short status section instead of `AGENTS.md`,
+   `CURRENT_VERSION.md` and a handoff file, and per-milestone "as built"
+   records in `design/milestones/` instead of `CURRENT_VERSION.md`.
+   → Open question: whether the template is too heavy to start with, and
+   whether "as built" milestone records should replace or feed
+   `CURRENT_VERSION.md`.
+
 ## 2026-09-19 — Azuki rebuild, first use of the template
 
 1. **The whole foundation repository was copied into the project**, so

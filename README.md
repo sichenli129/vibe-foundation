@@ -78,6 +78,8 @@ What it does not use: `AGENTS.md`, `CURRENT_VERSION.md`, the handoff file,
 `check_docs.py`, and the `/handoff` skill. Its status lives in a short section
 of `CLAUDE.md` instead.
 
+## Used in practice: amberVideo
+
 ## What is in here
 
 | Path | Purpose |

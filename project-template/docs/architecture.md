@@ -1,6 +1,6 @@
 # Architecture
 
-Module index, dependency direction, and system flows. Stable structure only:
+Dependency direction, system flows, and data roots. Stable structure only:
 status lives in `../CURRENT_VERSION.md`, module details in each module README.
 
 ## Style
@@ -20,9 +20,9 @@ implementations.
 
 ## Modules
 
-| Module | Layer | Responsibility | README |
-| --- | --- | --- | --- |
-| {{name}} | {{domain / application / adapter / channel / bootstrap}} | {{one line}} | `{{path}}/README.md` |
+The module list, with each module's layer and responsibility, lives in the
+README of the directory that holds the modules ({{e.g. `src/<package>/README.md`}}).
+Each module's contract lives in its own README.
 
 ## Flows
 

@@ -1,6 +1,6 @@
 # Engineering Constitution for Long-Lived Agent-Built Projects
 
-Version: 1.0.0 (2026-09-19)
+Version: 1.1.0 (2026-12-09)
 Installed at `~/.claude/constitution.md`. Source of truth: the `vibe-foundation`
 repository. Do not edit the installed copy; change the source and reinstall.
 
@@ -145,6 +145,11 @@ underscore-prefixed or vendor-specific internals.
 No dumping grounds: `utils`, `helpers`, `common`, or an ever-growing `core`.
 Name shared modules after the responsibility they serve.
 
+A source file over 300 lines (`MAX_SOURCE_LINES` in `tools/check_docs.py`)
+means responsibilities have piled up. Split it by responsibility using the
+rules above, never by line count alone. Generated files may be exempted in the
+checker settings.
+
 ## 5. Dependency layers
 
 **TARGET** as a layout; **MUST** as a dependency direction (§1.4).
@@ -255,21 +260,26 @@ unless noted.
 | File | Owns | Never contains |
 | --- | --- | --- |
 | `AGENTS.md` (loaded via `CLAUDE.md`) | Project rules, session procedure, doc triggers | Status, package tree, rationale essays |
-| `README.md` | Human setup and the documentation map | Feature inventories, module internals |
+| `README.md` | Blueprint and the navigation map (each top-level directory, its job, its README) plus the documentation map | Setup steps, feature inventories, module internals |
 | `CURRENT_VERSION.md` | All implementation status and limitations | Plans, session notes |
 | `CURRENT_WORKING_STATUS.md` | Handoff: goal, work in progress, blockers, latest verification, next actions | History, feature lists, architecture |
-| `docs/architecture.md` | Package index, dependency direction, system flows | Status, module internals |
+| `docs/README.md` | Map of `docs/` | Content of the documents it lists |
+| `docs/architecture.md` | Dependency direction, system flows, data roots | Status, module internals, the module list |
+| `docs/operations.md` | Setup, run commands, scheduled jobs | Results, module internals |
 | `docs/testing.md` | How to verify work, test commands | Per-module test details, results |
 | `docs/design/` | How a capability should work, before and during building | Whether it works |
 | `docs/decisions/` | Hard-to-reverse choices and why (ADRs) | Ordinary fixes |
-| Module `README.md` | That module's contract, owned data, failure behavior, how to disable/remove | Implementation status, other modules' internals |
+| Area `README.md` (every top-level directory) | What that directory is for and what each file or subdirectory in it does | Implementation status, other areas' details |
+| Module `README.md` (every module) | That module's contract, owned data, failure behavior, how to disable/remove | Implementation status, other modules' internals |
+| README of the directory holding the modules | The module list: each module's layer and responsibility | Module internals |
 | `templates/` | Blank forms for the documents above | Real content |
 
 Rules:
 
 - Other files link to the owner; they never copy changing facts.
 - A short file that summarizes a longer one names which one wins a conflict.
-- A new top-level document or `docs/` entry is added to the map in `README.md`
+- A new top-level directory or document is added to the maps in `README.md`,
+  and a new `docs/` entry to `docs/README.md`,
   in the same change.
 - Status uses four honest levels: implemented and tested; implemented but not
   field-tested; designed or stubbed only; proposed only.
@@ -281,6 +291,9 @@ Rules:
 ### Progressive reading
 
 - Start from `AGENTS.md` (already loaded) and `CURRENT_WORKING_STATUS.md`.
+- Navigate, do not survey: the root `README.md` map → the one area `README.md`
+  the task touches → the exact files. Open another area's README only when the
+  change crosses into it.
 - Planning and status questions are normally answered from documentation.
   Do not read the source tree to repeat what docs already say.
 - Before changing code, read the owning module README, the exact files you will

@@ -4,6 +4,40 @@ Each entry: what went wrong, where, and the rule or check it produced. Newest
 first. This log is the evidence behind the rules; a rule without a lesson is
 a guess.
 
+## 2026-12-09 — amberVideo, layout review (version 1.1.0)
+
+1. **The root README mixed setup with the map**, and several directories
+   (`config/`, `tests/`, `tools/`, `templates/`) had no README. To change one
+   setting an agent had to open code: the settings keys had no home at all.
+   → The root `README.md` holds only a blueprint, a navigation map (directory
+   → job → README), and the documentation map. Setup moves to
+   `docs/operations.md`; `docs/README.md` maps `docs/`. Every top-level
+   directory needs a README, which `check_docs.py` enforces.
+
+2. **Nothing bounded the cost of reading one file.** Files were small, but no
+   rule kept them that way.
+   → Source files over 300 lines are reported by `check_docs.py` (a setting;
+   generated files can be exempted). The constitution says to split by
+   responsibility, never by count. The checker itself had to be trimmed to stay
+   under the limit, which showed the check works.
+
+3. **The foundation was copied into a project again** (`LESSONS.md`,
+   `project-template/`, `user-level/`), repeating the first Azuki lesson. The
+   checker caught it only indirectly, as 22 unrelated-looking errors.
+   → `check_docs.py` now names these files directly and says to remove them.
+
+4. **The module list lived in `docs/architecture.md`**, two hops away from
+   the modules it described.
+   → The module list lives in the README of the directory that holds the
+   modules; `docs/architecture.md` keeps direction, flows, and data roots.
+
+This adopts amberMemory's candidates 1 and 2 below (per-folder maps, a
+file-size limit), reached independently in a second project. Not adopted yet:
+"every file is on its folder's map" and "every module has a docstring".
+
+Limitation: the checker proves each README exists, not that it is current.
+The trigger table in `AGENTS.md` remains the only guard against stale READMEs.
+
 ## 2026-12-08 — amberMemory, first large project on these ideas
 
 amberMemory (a memory server for agents, about 300 files) was built on

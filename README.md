@@ -96,10 +96,13 @@ of `CLAUDE.md` instead.
 <project>/CLAUDE.md          "@AGENTS.md"
 <project>/AGENTS.md          always loaded: session procedure, hard rules,
                              documentation trigger table, project rules
-<project>/README.md          human setup + the documentation map
+<project>/README.md          blueprint + navigation map: directory -> job -> README
 <project>/CURRENT_VERSION.md           the only home of implementation status
 <project>/CURRENT_WORKING_STATUS.md    handoff: where work stands right now
-<project>/docs/ ...          architecture, testing, designs, decisions
+<project>/docs/README.md     map of docs: architecture, operations (setup/run),
+                             testing, designs, decisions
+<project>/<every dir>/README.md        that area's details; agents read only
+                                       the one area a task touches
 <project>/templates/         blank module README, design, ADR
 <project>/tools/check_docs.py          mechanical checks
 <project>/.claude/settings.json        runs the checker when the agent stops
@@ -115,8 +118,9 @@ structure is held by four layers, weakest to strongest:
 3. **`/handoff` skill**: one command runs the end-of-session checklist.
 4. **Stop hook + `check_docs.py`**: when the agent tries to finish, missing
    files, dead paths, unfilled placeholders, status words in module READMEs,
-   modules without READMEs, an overlong handoff, and documents missing from the
-   map are reported back, and the agent must fix them. It blocks once, then
+   modules or top-level directories without READMEs, source files over 300
+   lines, an overlong handoff, documents missing from the maps, and foundation
+   files copied into the project are reported back, and the agent must fix them. It blocks once, then
    lets the agent stop, so it cannot loop.
 
 ## Install (once per machine)

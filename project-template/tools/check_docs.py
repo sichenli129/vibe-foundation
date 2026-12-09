@@ -26,7 +26,9 @@ REQUIRED_FILES = [
     "CLAUDE.md",
     "CURRENT_VERSION.md",
     "CURRENT_WORKING_STATUS.md",
+    "docs/README.md",
     "docs/architecture.md",
+    "docs/operations.md",
     "docs/testing.md",
     "docs/design/README.md",
     "docs/decisions/README.md",
@@ -61,6 +63,15 @@ MAP_EXEMPT = {"README.md", "LICENSE", "LICENSE.md", "CHANGELOG.md"}
 
 # Paths created at runtime; documents may mention them before they exist.
 RUNTIME_PATH_PREFIXES = ("data/",)
+
+# Directories that need a README.md (agents follow the root navigation map).
+README_DIR_GLOBS = ["*", "src/*"]
+README_DIR_EXEMPT = {"src"}
+# Source files longer than this are reported; split by responsibility.
+MAX_SOURCE_LINES = 300
+SIZE_EXEMPT: set[str] = set()          # e.g. generated files, as "path/to/file.py"
+# Files of the vibe-foundation repository itself; they never belong in a project.
+FOUNDATION_ONLY = ["project-template", "user-level", "LESSONS.md"]
 
 # A line containing this marker is skipped by the path check.
 IGNORE_MARKER = "check-docs: ignore"
@@ -117,7 +128,9 @@ def path_exists(token: str, source: Path) -> bool:
 
 def check_required() -> list[str]:
     return [f"Missing required file: {name}" for name in REQUIRED_FILES
-            if not (ROOT / name).exists()]
+            if not (ROOT / name).exists()] + [
+        f"{name} is part of the vibe-foundation repository, not a project; remove it"
+        for name in FOUNDATION_ONLY if (ROOT / name).exists()]
 
 
 def check_paths_and_placeholders(files: list[Path]) -> list[str]:
@@ -206,17 +219,33 @@ def check_status_file() -> list[str]:
 
 
 def check_map() -> list[str]:
-    readme = ROOT / "README.md"
-    if not readme.exists():
-        return []
-    text = readme.read_text(encoding="utf-8", errors="replace")
-    entries = [p.name for p in ROOT.iterdir()
-               if p.is_file() and p.suffix in {".md", ".txt"} and p.name not in MAP_EXEMPT]
+    """Root files must be in README.md; docs/ entries in docs/README.md."""
+    def missing(readme: Path, entries: list[str]) -> list[str]:
+        text = readme.read_text(encoding="utf-8", errors="replace") if readme.exists() else ""
+        return [f"{rel(readme)} map does not mention {e}" for e in sorted(entries) if e not in text]
+    root = [p.name for p in ROOT.iterdir()
+            if p.is_file() and p.suffix in {".md", ".txt"} and p.name not in MAP_EXEMPT]
     docs = ROOT / "docs"
-    if docs.is_dir():
-        entries += [f"docs/{p.name}" + ("/" if p.is_dir() else "") for p in docs.iterdir()]
-    return [f"README.md documentation map does not mention {entry}"
-            for entry in sorted(entries) if entry not in text]
+    inner = [p.name + ("/" if p.is_dir() else "") for p in docs.iterdir()
+             if p.name not in MAP_EXEMPT] if docs.is_dir() else []
+    return missing(ROOT / "README.md", root) + missing(docs / "README.md", inner)
+
+
+def check_dir_readmes_and_sizes() -> list[str]:
+    problems = []
+    for pattern in README_DIR_GLOBS:
+        for d in sorted(ROOT.glob(pattern)):
+            if (d.is_dir() and not d.name.startswith((".", "_")) and d.name not in SKIP_DIRS
+                    and not d.name.endswith(".egg-info") and rel(d) not in README_DIR_EXEMPT
+                    and not (d / "README.md").exists()):
+                problems.append(f"Directory {rel(d)}/ has no README.md")
+    for f in ROOT.rglob("*"):
+        if (f.suffix in CODE_SUFFIXES and f.is_file() and rel(f) not in SIZE_EXEMPT
+                and not any(part in SKIP_DIRS for part in f.relative_to(ROOT).parts)):
+            n = len(f.read_text(encoding="utf-8", errors="replace").splitlines())
+            if n > MAX_SOURCE_LINES:
+                problems.append(f"{rel(f)}: {n} lines > {MAX_SOURCE_LINES}; split by responsibility")
+    return problems
 
 
 def run_checks() -> list[str]:
@@ -228,6 +257,7 @@ def run_checks() -> list[str]:
         + check_module_readmes()
         + check_status_file()
         + check_map()
+        + check_dir_readmes_and_sizes()
     )
 
 

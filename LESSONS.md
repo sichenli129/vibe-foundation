@@ -4,6 +4,29 @@ Each entry: what went wrong, where, and the rule or check it produced. Newest
 first. This log is the evidence behind the rules; a rule without a lesson is
 a guess.
 
+## 2026-12-12 — amberPendant, project setup
+
+1. **The foundation repository was cloned into the project folder a third
+   time.** The new `amberPendant` folder was a `git clone` of vibe-foundation,
+   so `AGENTS.md`, `CLAUDE.md` and `.claude/` sat inside `project-template/`
+   and would not load, and the git remote pointed at vibe-foundation, so a
+   push would have sent project code there. It was caught by an agent review
+   before any work, not by the checker, because the checker lives inside
+   `project-template/` and was never run from the project root.
+   → The README already says to copy contents only; three repeats show that a
+   sentence is not enough. Candidate: a `new_project` script that copies the
+   template contents, runs `git init`, and refuses a folder whose git remote
+   is vibe-foundation.
+
+2. **The template assumed one codebase in one language.** A hardware project
+   has a bridge (Python), future firmware (C++), and CAD owned by a
+   non-programmer.
+   → Handled in the project for now: firmware suffixes added to
+   `CODE_SUFFIXES`, a `hardware/` area with an ownership rule, and the
+   cross-codebase protocol given one home plus an ADR-on-change rule.
+   Candidate for the template: firmware suffixes by default, and a
+   "contracts between codebases" row in the trigger table.
+
 ## 2026-12-09 — amberVideo, layout review (version 1.1.0)
 
 1. **The root README mixed setup with the map**, and several directories

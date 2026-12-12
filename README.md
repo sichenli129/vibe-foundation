@@ -80,6 +80,29 @@ of `CLAUDE.md` instead.
 
 ## Used in practice: amberVideo
 
+## Used in practice: amberPendant
+
+[amberPendant](https://github.com/sichenli129/amberPendant) connects AI to
+physical accessories: a thin ESP32 core (microphone, speaker or haptic motor,
+button) streams to a bridge on the laptop, which calls Claude with amberMemory
+as tools. It is the base for later accessory projects, built as a graduation
+design with an Industrial Design partner. Like amberVideo, it was started from
+the template (1.1.0, 2026-12-12) and uses the whole file set. It is the first
+project that is not only software, and its adaptations live in its own
+`AGENTS.md`, not in this template:
+
+| Need | How amberPendant handles it |
+| --- | --- |
+| Two codebases (bridge and future firmware) that must agree | The device protocol has one home (`docs/protocol.md`); changing it needs an ADR, a protocol version bump, and both sides changed together |
+| Firmware will be C++, not Python | `CODE_SUFFIXES` in `check_docs.py` also covers `.ino`, `.c`, `.cpp`, `.h` |
+| A non-programmer teammate | `hardware/` belongs to the design partner; agents may add notes but never change CAD files or drawings; CAD formats are marked binary in `.gitattributes` |
+| A wearable with a microphone | Raw audio is never stored; the device holds no API keys |
+| The use case is still open | What the AI is for lives in one config file (`config/persona.md`), not in code |
+
+Checked on 2026-12-12: 62 tracked files, 6 tests (all with fakes, no paid API
+calls) and `check_docs.py` pass, and the largest program file is 160 lines.
+Not yet run against real hardware or the real Claude API.
+
 ## What is in here
 
 | Path | Purpose |

@@ -1,0 +1,41 @@
+[
+  {
+    "id": "T1",
+    "kind": "locate and explain",
+    "prompt": "In this project, where is the time limit for the prompt hook set, and what happens when it is exceeded? Answer with the file path, the constant's name, and the outcome. Do not edit any files.",
+    "tools": "Read Grep Glob LS",
+    "expect_in_answer": [
+      "amber_memory/server/recall_service.py",
+      "DEADLINE_SEC"
+    ]
+  },
+  {
+    "id": "T2",
+    "kind": "locate and explain",
+    "prompt": "Which file decides that a piece of text contains a secret that must never be stored, and how does it recognise card numbers? Answer with the file path and a short explanation. Do not edit any files.",
+    "tools": "Read Grep Glob LS",
+    "expect_in_answer": [
+      "amber_memory/writer/never_store.py"
+    ]
+  },
+  {
+    "id": "T3",
+    "kind": "locate (front end)",
+    "prompt": "On the Librarian page of the desktop window, text that was typed but not sent survives switching to another page and back. Where is this implemented? Answer with the file path and the variable or function involved. Do not edit any files.",
+    "tools": "Read Grep Glob LS",
+    "expect_in_answer": [
+      "page_librarian.js",
+      "draft"
+    ]
+  },
+  {
+    "id": "T4",
+    "kind": "trace across modules",
+    "prompt": "Trace what happens when an agent calls the forget tool, from the tool an agent sees down to the database store. List the files involved, in order, with one line each. Do not edit any files.",
+    "tools": "Read Grep Glob LS",
+    "expect_in_answer": [
+      "tools.py",
+      "write_service.py"
+    ]
+  }
+]

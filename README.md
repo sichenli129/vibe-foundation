@@ -54,6 +54,46 @@ Documentation check found 3 problem(s):
 Run as a stop hook, this report goes back to the agent, which fixes the
 problems before the session ends.
 
+## Does it save tokens? A first measurement
+
+On 2026-12-14, fresh Claude Code agents (Sonnet, `claude -p`, read-only tools)
+answered 4 questions about [amberMemory](https://github.com/sichenli129/amberMemory)
+(about 300 files), 3 times each, on two copies of the same code:
+
+- **with maps:** the project as it is (root `CLAUDE.md` map and reading rule,
+  folder maps)
+- **without maps:** the same code with `CLAUDE.md`, the folder `README.md` maps
+  and the `__init__.py` docstrings removed
+
+| | Input tokens (12 runs) | Cost | Correct answers |
+| --- | ---: | ---: | ---: |
+| With maps | 1,091,870 | $0.91 | **12 / 12** |
+| Without maps | 1,676,120 | $1.36 | 8 / 12 |
+| Difference | **35% fewer** | 34% less | |
+
+| Task | With maps (median input tokens) | Without maps | Note |
+| --- | ---: | ---: | --- |
+| T1 Where is the prompt hook's time limit set? | 67,978 | 64,782 | Same cost, but all 3 runs without maps named the client-side timeout in `scripts/hook_client.py` instead of the server's deadline |
+| T2 Which file refuses to store secrets? | 48,443 | 130,370 | One run without maps read 426k tokens and still named the wrong file |
+| T3 Where does the Librarian page keep unsent text? | 49,321 | 41,826 | Easy to find by search; the always-loaded map (about 7k tokens) made this slightly more expensive |
+| T4 Trace the `forget` tool across modules | 166,679 | 235,966 | Large variation between runs |
+
+What this shows, and what it does not:
+
+- The maps helped most, in tokens and in correctness, when the right file was
+  hard to find by searching (T1, T2). On a task that search solves easily (T3),
+  the always-loaded map is a small extra cost.
+- Much of the total gap comes from one expensive run (T2, run 3). Without it,
+  the maps still used about 16% fewer input tokens.
+- This is a small sample: one project, one model, 3 runs per task, 24 runs in
+  total ($2.27). Correctness is checked by looking for expected file and symbol
+  names in each answer, which is a rough check, and T1's question can be read
+  as asking about either timeout. The direction is clear; the exact percentages
+  would move with more runs.
+
+The script, the tasks and the per-run results are in
+[`benchmarks/`](benchmarks/), so the test can be repeated on any project.
+
 ## Used in practice: amberMemory
 
 [amberMemory](https://github.com/sichenli129/amberMemory) is a personal
@@ -88,6 +128,7 @@ of `CLAUDE.md` instead.
 | `user-level/constitution.md` | General engineering rules, labeled MUST or TARGET, installed to `~/.claude/constitution.md`; read on demand |
 | `project-template/` | Copied into each new project |
 | `LESSONS.md` | Every rule added because something went wrong, and what went wrong |
+| `benchmarks/` | Token and correctness measurement: the same tasks with and without maps |
 
 ## How the pieces fit
 

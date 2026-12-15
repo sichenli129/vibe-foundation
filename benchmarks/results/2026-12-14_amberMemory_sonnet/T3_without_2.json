@@ -1,0 +1,20 @@
+{
+  "row": {
+    "task": "T3",
+    "condition": "without",
+    "run": 2,
+    "input_tokens": 5,
+    "cache_creation_tokens": 926,
+    "cache_read_tokens": 40910,
+    "output_tokens": 616,
+    "cost_usd": 0.025000499999999995,
+    "turns": 4,
+    "seconds": 14.3,
+    "correct": true,
+    "files_changed": 0,
+    "error": false,
+    "total_input_tokens": 41841
+  },
+  "answer": "Found it immediately.\n\n**File:** `amber_memory/ui/static/js/page_librarian.js`  \n**Variable:** `draft` (line 9)\n\nIt's a module-level variable declared as `let draft = \"\"`. When the user types, the `input` event listener updates `draft` with the current value (line 70). When the Librarian page is shown again, `input.value = draft` restores the saved text (line 67). It's explicitly noted in the comment: *\"kept across page switches (RAM only)\"*.",
+  "changed": []
+}

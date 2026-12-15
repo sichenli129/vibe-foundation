@@ -1,0 +1,20 @@
+{
+  "row": {
+    "task": "T3",
+    "condition": "with",
+    "run": 1,
+    "input_tokens": 5,
+    "cache_creation_tokens": 6807,
+    "cache_read_tokens": 42502,
+    "output_tokens": 429,
+    "cost_usd": 0.04472685,
+    "turns": 3,
+    "seconds": 12.4,
+    "correct": true,
+    "files_changed": 0,
+    "error": false,
+    "total_input_tokens": 49314
+  },
+  "answer": "The feature is in `amber_memory/ui/static/js/page_librarian.js`.\n\n- **Variable:** `draft` (line 9) — a module-level `let draft = \"\"` that persists in the closure across page switches since the IIFE is only executed once.\n- **How it works:** The `input` event listener on the textarea (line 70) updates `draft = input.value` on every keystroke. When the page re-renders (`render()` is called again on switching back), `input.value = draft` (line 67) restores the saved text.",
+  "changed": []
+}

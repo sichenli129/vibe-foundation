@@ -1,0 +1,20 @@
+{
+  "row": {
+    "task": "T1",
+    "condition": "with",
+    "run": 3,
+    "input_tokens": 7,
+    "cache_creation_tokens": 3664,
+    "cache_read_tokens": 80258,
+    "output_tokens": 910,
+    "cost_usd": 0.051488400000000004,
+    "turns": 6,
+    "seconds": 20.3,
+    "correct": true,
+    "files_changed": 0,
+    "error": false,
+    "total_input_tokens": 83929
+  },
+  "answer": "The answer is all in `amber_memory/server/recall_service.py`:\n\n- **File:** `amber_memory/server/recall_service.py`\n- **Constant:** `DEADLINE_SEC = 2.0` (line 38)\n- **Outcome:** When the worker thread running the memory recall doesn't finish within 2 seconds, `future.cancel()` is called and the hook returns `{}` — an empty response, meaning no memories are injected into the prompt. The result is logged as `\"skipped:timeout\"` (lines 93–95). The prompt itself is never blocked or affected; the hook simply contributes nothing.",
+  "changed": []
+}

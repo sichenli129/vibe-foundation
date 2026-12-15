@@ -1,0 +1,20 @@
+{
+  "row": {
+    "task": "T3",
+    "condition": "without",
+    "run": 1,
+    "input_tokens": 5,
+    "cache_creation_tokens": 3289,
+    "cache_read_tokens": 38532,
+    "output_tokens": 622,
+    "cost_usd": 0.03323835,
+    "turns": 4,
+    "seconds": 15.2,
+    "correct": true,
+    "files_changed": 0,
+    "error": false,
+    "total_input_tokens": 41826
+  },
+  "answer": "**`amber_memory/ui/static/js/page_librarian.js`, line 9 — the `draft` variable.**\n\nIt's a module-level `let draft = \"\"` that acts as an in-memory store. When the user types, an `\"input\"` event listener (line 70) keeps `draft` in sync with the textarea. When the page is re-mounted, line 67 restores `input.value = draft` before attaching the listener again. Sending a message resets both to `\"\"` (line 26).",
+  "changed": []
+}

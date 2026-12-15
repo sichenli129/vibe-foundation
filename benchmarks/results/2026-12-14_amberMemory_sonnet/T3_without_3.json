@@ -1,0 +1,20 @@
+{
+  "row": {
+    "task": "T3",
+    "condition": "without",
+    "run": 3,
+    "input_tokens": 5,
+    "cache_creation_tokens": 833,
+    "cache_read_tokens": 40888,
+    "output_tokens": 540,
+    "cost_usd": 0.02350515,
+    "turns": 4,
+    "seconds": 14.4,
+    "correct": true,
+    "files_changed": 0,
+    "error": false,
+    "total_input_tokens": 41726
+  },
+  "answer": "Found it.\n\n**File:** `amber_memory/ui/static/js/page_librarian.js`\n\n**Variable:** `draft` (line 9)\n\nIt's a module-level variable declared as `let draft = \"\"`. When the input field fires an `input` event, the current value is saved into `draft`. When the Librarian page is mounted/shown again, the textarea's value is restored from `draft` (line 67). This keeps the unsent text in memory across page switches without persisting it anywhere else.",
+  "changed": []
+}

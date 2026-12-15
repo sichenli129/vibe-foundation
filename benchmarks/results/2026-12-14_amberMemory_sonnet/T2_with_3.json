@@ -1,0 +1,20 @@
+{
+  "row": {
+    "task": "T2",
+    "condition": "with",
+    "run": 3,
+    "input_tokens": 5,
+    "cache_creation_tokens": 2126,
+    "cache_read_tokens": 46312,
+    "output_tokens": 644,
+    "cost_usd": 0.0315411,
+    "turns": 3,
+    "seconds": 17.0,
+    "correct": true,
+    "files_changed": 0,
+    "error": false,
+    "total_input_tokens": 48443
+  },
+  "answer": "**File:** `amber_memory/writer/never_store.py`\n\nThis file implements the never-store check. Its `scan(text)` function returns all secret-shaped spans found in a string; `mask(text)` replaces them with `[hidden]`.\n\n**How it recognises card numbers** (lines 37, 64–67):\n\n1. **Regex pre-filter** (`_CARD`, line 37): matches any run of 13–19 digits optionally separated by spaces or hyphens, not immediately surrounded by other digits.\n2. **Strip non-digits** (line 65): extracts only the numeric characters from the match.\n3. **Length check** (line 66): accepts only 13–19 digits (covers Visa, Mastercard, Amex, Discover, etc.).\n4. **Luhn check** (lines 47–55, called at line 66): runs the standard Luhn algorithm — iterates digits right-to-left, doubles every second digit (subtracting 9 if the doubled value exceeds 9), sums all digits, and passes only if the total is divisible by 10.\n\nA digit string must satisfy both the length constraint and the Luhn checksum to be flagged as `\"card number\"`.",
+  "changed": []
+}

@@ -1,0 +1,20 @@
+{
+  "row": {
+    "task": "T2",
+    "condition": "without",
+    "run": 1,
+    "input_tokens": 9,
+    "cache_creation_tokens": 9296,
+    "cache_read_tokens": 104334,
+    "output_tokens": 1071,
+    "cost_usd": 0.08225219999999998,
+    "turns": 11,
+    "seconds": 23.2,
+    "correct": true,
+    "files_changed": 0,
+    "error": false,
+    "total_input_tokens": 113639
+  },
+  "answer": "The file is **`amber_memory/writer/never_store.py`**.\n\nIt works in two stages for card numbers:\n\n1. **Shape match** — `_CARD` (line 37) uses a regex to find any run of 13–19 digits optionally separated by spaces or hyphens: `(?<!\\d)(?:\\d[ -]?){12,18}\\d(?!\\d)`.\n\n2. **Luhn check** — `scan()` (lines 64–67) strips all non-digits from each regex match, confirms the digit count is 13–19, then calls `_luhn()` (lines 47–55). `_luhn` walks the digits right-to-left, doubling every second digit and subtracting 9 when the result exceeds 9, and flags the number only if the total is divisible by 10 — the standard Luhn algorithm used to validate real payment card numbers.\n\nA sequence of digits that *looks* like a card number but fails the Luhn check is not flagged, which cuts false positives on arbitrary digit strings.",
+  "changed": []
+}

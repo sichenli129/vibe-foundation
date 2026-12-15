@@ -1,0 +1,20 @@
+{
+  "row": {
+    "task": "T1",
+    "condition": "without",
+    "run": 3,
+    "input_tokens": 7,
+    "cache_creation_tokens": 5108,
+    "cache_read_tokens": 75298,
+    "output_tokens": 973,
+    "cost_usd": 0.056360400000000005,
+    "turns": 7,
+    "seconds": 20.9,
+    "correct": false,
+    "files_changed": 0,
+    "error": false,
+    "total_input_tokens": 80413
+  },
+  "answer": "The answer is all in `scripts/hook_client.py`:\n\n- **File:** `scripts/hook_client.py`\n- **Constant:** `TIMEOUT_SEC = 2.5` (line 29)\n- **Outcome:** If the connection or response from the memory server takes longer than 2.5 seconds, a `socket.timeout` exception is raised and caught by the bare `except Exception: pass` block at line 115–116. The script prints nothing and exits `0`, silently dropping the hook's output and letting the prompt through unaffected. This is by design — the comment on line 15–16 explains that only exit code 2 blocks a prompt, so every error path must exit 0 and never stall the user.",
+  "changed": []
+}

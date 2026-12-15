@@ -1,0 +1,20 @@
+{
+  "row": {
+    "task": "T2",
+    "condition": "without",
+    "run": 2,
+    "input_tokens": 9,
+    "cache_creation_tokens": 11833,
+    "cache_read_tokens": 118528,
+    "output_tokens": 1707,
+    "cost_usd": 0.10556415,
+    "turns": 10,
+    "seconds": 35.2,
+    "correct": true,
+    "files_changed": 0,
+    "error": false,
+    "total_input_tokens": 130370
+  },
+  "answer": "The file is **`amber_memory/writer/never_store.py`**.\n\nIt is the never-store gate (design topic 6). Its `scan()` function is called before any write to check whether text contains secret-shaped content.\n\n**How it recognises card numbers** (lines 37, 64–67):\n\n1. **Regex pre-filter** (`_CARD`, line 37): matches any run of 13–19 digits optionally separated by spaces or hyphens — `(?<!\\d)(?:\\d[ -]?){12,18}\\d(?!\\d)`.\n2. **Luhn check** (`_luhn`, lines 47–55): strips all non-digits from the matched span and applies the standard Luhn algorithm. Only if `13 <= len(digits) <= 19` **and** `_luhn()` returns `True` is it recorded as a `\"card number\"` finding. The Luhn check is what distinguishes real card numbers from random digit strings of similar length.",
+  "changed": []
+}

@@ -1,0 +1,20 @@
+{
+  "row": {
+    "task": "T4",
+    "condition": "without",
+    "run": 3,
+    "input_tokens": 10,
+    "cache_creation_tokens": 24902,
+    "cache_read_tokens": 152091,
+    "output_tokens": 1688,
+    "cost_usd": 0.1643598,
+    "turns": 11,
+    "seconds": 36.0,
+    "correct": true,
+    "files_changed": 0,
+    "error": false,
+    "total_input_tokens": 177003
+  },
+  "answer": "I have enough to construct the full call chain. Here it is, in order:\n\n---\n\n**Files involved when an agent calls `forget`, top to bottom:**\n\n1. **`amber_memory/server/tools.py`** — defines the `forget` MCP tool that the agent sees; extracts the caller identity from the token, then calls `_logged(...)`.\n\n2. **`amber_memory/server/write_service.py`** — `WriteService.forget()` validates `memory_id` and `reason_code`, builds a `job(store, ready)` closure, and dispatches it via `self._run(job)` → `self.worker.submit(job)`.\n\n3. **`amber_memory/server/worker.py`** — `MemoryWorker.submit()` queues the job onto the single worker thread; `_run_job()` executes it, calling `fn(store, ready)` on the open `MemoryStore`.\n\n4. **`memory_system/store/delete/deletion_requests.py`** — `DeletionRequestsMixin.request_deletion()` validates actor/action/reason, checks the memory is visible, and builds an inner `_run(txn)` that INSERTs into `deletion_requests` and writes an audit row; calls `self._mutate(...)`.\n\n5. **`memory_system/store/base.py`** — `StoreBase._mutate()` opens a `BEGIN IMMEDIATE` SQLite transaction, checks idempotency against the `operations` table, runs the body, and COMMITs; `_insert_operation()` writes the audit row to the `operations` table.\n\n6. **`amber_memory/usage_log.py`** — after the job returns, `_logged()` in `tools.py` calls `usage_log.record()` here, which appends one JSON line (outcome, agent, ms, ids) to `logs/usage/usage_YYYY-MM.jsonl` — no memory text, fail-soft.",
+  "changed": []
+}

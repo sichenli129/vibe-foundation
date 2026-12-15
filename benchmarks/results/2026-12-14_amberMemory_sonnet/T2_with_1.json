@@ -1,0 +1,20 @@
+{
+  "row": {
+    "task": "T2",
+    "condition": "with",
+    "run": 1,
+    "input_tokens": 5,
+    "cache_creation_tokens": 6281,
+    "cache_read_tokens": 42172,
+    "output_tokens": 563,
+    "cost_usd": 0.044665350000000006,
+    "turns": 3,
+    "seconds": 15.3,
+    "correct": true,
+    "files_changed": 0,
+    "error": false,
+    "total_input_tokens": 48458
+  },
+  "answer": "**File:** `amber_memory/writer/never_store.py`\n\nThis file implements the never-store check. Its `scan(text)` function runs two stages:\n\n1. **Named regex patterns** (`_PATTERNS`) — catches API keys, private keys, bearer/JWT tokens, passwords, OTP codes, Chinese ID numbers, and passport numbers by shape.\n\n2. **Card number detection** — a two-step process:\n   - `_CARD` regex (`(?<!\\d)(?:\\d[ -]?){12,18}\\d(?!\\d)`) finds any digit sequence of 13–19 digits (allowing spaces or hyphens as separators).\n   - For each candidate, it strips non-digits and runs `_luhn()`, which applies the standard Luhn algorithm. Only sequences that pass the checksum are reported as `\"card number\"`. This avoids false positives on random long digit strings.",
+  "changed": []
+}

@@ -1,0 +1,20 @@
+{
+  "row": {
+    "task": "T3",
+    "condition": "with",
+    "run": 2,
+    "input_tokens": 5,
+    "cache_creation_tokens": 2679,
+    "cache_read_tokens": 46661,
+    "output_tokens": 458,
+    "cost_usd": 0.03092955,
+    "turns": 3,
+    "seconds": 14.0,
+    "correct": true,
+    "files_changed": 0,
+    "error": false,
+    "total_input_tokens": 49345
+  },
+  "answer": "Found it.\n\n**File:** `amber_memory/ui/static/js/page_librarian.js`\n\n**Variable:** `draft` (line 9)\n\nIt's a module-level `let draft = \"\"` variable. When you type in the textarea, the `\"input\"` event listener on line 70 continuously updates `draft = input.value`. When the page is re-rendered (on switching away and back), `render()` runs again, creates a new `<textarea>`, and immediately sets `input.value = draft` on line 67 — restoring whatever was typed but not sent.",
+  "changed": []
+}

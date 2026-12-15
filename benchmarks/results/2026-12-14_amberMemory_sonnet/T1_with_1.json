@@ -1,0 +1,20 @@
+{
+  "row": {
+    "task": "T1",
+    "condition": "with",
+    "run": 1,
+    "input_tokens": 6,
+    "cache_creation_tokens": 13285,
+    "cache_read_tokens": 54687,
+    "output_tokens": 681,
+    "cost_usd": 0.07645785,
+    "turns": 5,
+    "seconds": 16.3,
+    "correct": true,
+    "files_changed": 0,
+    "error": false,
+    "total_input_tokens": 67978
+  },
+  "answer": "The answer is all in `amber_memory/server/recall_service.py`:\n\n- **File:** `amber_memory/server/recall_service.py`\n- **Constant:** `DEADLINE_SEC = 2.0` (line 38)\n- **Outcome:** When the worker future exceeds this 2-second deadline, `future.cancel()` is called and `_finish` is returned with outcome `\"skipped:timeout\"` — meaning the hook returns `{}` (an empty response, adding nothing to the agent's context). The prompt is never blocked or affected; the memory injection is simply skipped silently.",
+  "changed": []
+}

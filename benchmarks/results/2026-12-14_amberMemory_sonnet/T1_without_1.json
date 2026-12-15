@@ -1,0 +1,20 @@
+{
+  "row": {
+    "task": "T1",
+    "condition": "without",
+    "run": 1,
+    "input_tokens": 6,
+    "cache_creation_tokens": 9969,
+    "cache_read_tokens": 51063,
+    "output_tokens": 499,
+    "cost_usd": 0.06020565,
+    "turns": 5,
+    "seconds": 15.5,
+    "correct": false,
+    "files_changed": 0,
+    "error": false,
+    "total_input_tokens": 61038
+  },
+  "answer": "**File:** `scripts/hook_client.py`, **line 29**\n\n**Constant:** `TIMEOUT_SEC = 2.5`\n\n**Outcome when exceeded:** The socket connection (or read) raises an exception, which is caught by the bare `except Exception: pass` block at line 115–116. The script prints nothing and exits with code `0`. The prompt is never blocked — it passes through to Claude Code unaffected, without any memory context being injected.",
+  "changed": []
+}

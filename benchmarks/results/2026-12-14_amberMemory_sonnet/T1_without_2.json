@@ -1,0 +1,20 @@
+{
+  "row": {
+    "task": "T1",
+    "condition": "without",
+    "run": 2,
+    "input_tokens": 6,
+    "cache_creation_tokens": 5519,
+    "cache_read_tokens": 59257,
+    "output_tokens": 613,
+    "cost_usd": 0.04768635,
+    "turns": 4,
+    "seconds": 17.5,
+    "correct": false,
+    "files_changed": 0,
+    "error": false,
+    "total_input_tokens": 64782
+  },
+  "answer": "**File:** `scripts/hook_client.py`  \n**Constant:** `TIMEOUT_SEC = 2.5` (line 29)\n\n**Outcome when exceeded:** The socket connection (or read) raises an exception, which is caught by the bare `except Exception: pass` block at line 115–116. The script prints nothing to stdout and exits with code `0`. Because Claude Code only blocks a prompt on exit code `2`, the prompt goes through unaffected — the hook fails silently (\"fail-soft\").",
+  "changed": []
+}

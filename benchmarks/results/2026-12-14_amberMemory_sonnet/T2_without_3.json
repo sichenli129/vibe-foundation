@@ -1,0 +1,20 @@
+{
+  "row": {
+    "task": "T2",
+    "condition": "without",
+    "run": 3,
+    "input_tokens": 16,
+    "cache_creation_tokens": 34802,
+    "cache_read_tokens": 391456,
+    "output_tokens": 4789,
+    "cost_usd": 0.3198273,
+    "turns": 19,
+    "seconds": 93.7,
+    "correct": false,
+    "files_changed": 0,
+    "error": false,
+    "total_input_tokens": 426274
+  },
+  "answer": "Based on my thorough search, here is the precise answer:\n\n**`memory_system/schema/vocabulary.py`** is the file that implements the codebase's only mechanical secret guard. It defines `FORBIDDEN_METADATA_KEYS` (lines 94–99):\n\n```python\n# metadata_json must not smuggle credential-like material. This is a cheap\n# mechanical guard, not a full secret scanner; caller policy still applies.\n# Keys are matched case-insensitively at every nesting level of dicts/lists.\nFORBIDDEN_METADATA_KEYS = frozenset({\n    \"secret\", \"secrets\", \"password\", \"passwd\", \"api_key\", \"apikey\",\n    \"token\", \"access_token\", \"credential\", \"credentials\", \"private_key\",\n})\n```\n\nThis is enforced by `_reject_forbidden_metadata_keys()` in `memory_system/schema/validators.py` (lines 159–172), which recursively walks any `metadata_json` dict or list and raises a `ValidationError` if any key matches the set.\n\n**Card numbers are not recognised anywhere in this codebase.** The file and logic above only check **key names** in the metadata JSON blob, not the content of memories or sources. The design document (`design/topics/topic6_never_store.md`) explicitly names \"long digit strings\" (card numbers, ID numbers) as something that should be caught by an automatic pattern scan on write, but then flags it as *\"The external review's blind spot 8: no secret screening on write\"* — meaning that layer was never implemented. There is no Luhn check, no `\\d{13,19}` regex, and no content scanner anywhere in the package.\n\n**Summary:** `memory_system/schema/vocabulary.py` holds the only secret guard, which blocks credential-like *key names* in metadata JSON. Card number detection does not exist in the codebase; the design docs note it as a known gap.",
+  "changed": []
+}

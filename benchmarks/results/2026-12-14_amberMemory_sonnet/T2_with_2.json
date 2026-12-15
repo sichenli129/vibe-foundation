@@ -1,0 +1,20 @@
+{
+  "row": {
+    "task": "T2",
+    "condition": "with",
+    "run": 2,
+    "input_tokens": 5,
+    "cache_creation_tokens": 2087,
+    "cache_read_tokens": 46278,
+    "output_tokens": 628,
+    "cost_usd": 0.031144650000000003,
+    "turns": 3,
+    "seconds": 17.3,
+    "correct": true,
+    "files_changed": 0,
+    "error": false,
+    "total_input_tokens": 48370
+  },
+  "answer": "**File:** `amber_memory/writer/never_store.py`\n\nThis file implements the never-store check. Its `scan(text)` function tests text against a list of regex patterns (API keys, private-key PEM blocks, bearer/JWT tokens, passwords, OTP codes, Chinese resident IDs, passport numbers) **and** runs a separate card-number check.\n\n**How card numbers are recognised (lines 37, 64–67):**\n\n1. `_CARD` (line 37) is a loose regex that matches any sequence of 13–19 digits optionally separated by spaces or hyphens: `(?<!\\d)(?:\\d[ -]?){12,18}\\d(?!\\d)`.\n2. For each match, all non-digit characters are stripped and the digit count is checked to be between 13 and 19 — the range covering real card networks (Visa, Mastercard, Amex, etc.).\n3. The `_luhn()` function (lines 47–55) then verifies the digits satisfy the Luhn algorithm (the standard checksum used by payment card numbers). Only sequences that pass both the length check and the Luhn check are reported as `\"card number\"` findings.\n\nThis two-step approach (regex to find candidates, Luhn to confirm) keeps false positives low while catching all standard payment card formats.",
+  "changed": []
+}

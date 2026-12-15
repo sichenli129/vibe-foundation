@@ -1,0 +1,20 @@
+{
+  "row": {
+    "task": "T1",
+    "condition": "with",
+    "run": 2,
+    "input_tokens": 5,
+    "cache_creation_tokens": 4129,
+    "cache_read_tokens": 47825,
+    "output_tokens": 410,
+    "cost_usd": 0.03599625,
+    "turns": 3,
+    "seconds": 13.2,
+    "correct": true,
+    "files_changed": 0,
+    "error": false,
+    "total_input_tokens": 51959
+  },
+  "answer": "The prompt hook time limit is:\n\n- **File:** `amber_memory/server/recall_service.py`, **line 38**\n- **Constant:** `DEADLINE_SEC = 2.0`\n- **Outcome:** If the recall job doesn't complete within 2 seconds, the future is cancelled and the hook returns a result with status `\"skipped:timeout\"` — meaning no memories are added to the agent's context for that prompt (lines 93–95).",
+  "changed": []
+}

@@ -9,7 +9,7 @@ two copies of one project: as it is ("with"), and with its maps removed
 | --- | --- |
 | `token_bench.py` | The runner. Copies the project twice, strips the maps from one copy, runs each task with `claude -p`, and writes one JSON file per run plus `results.csv` |
 | `tasks.json` | The tasks (written for amberMemory), each with strings its correct answer must contain |
-| `results/2026-12-14_amberMemory_sonnet.csv` | The first measurement, summarized in the main README |
+| `results/2026-12-14_amberMemory_sonnet/` | The first measurement: `results.csv`, one JSON file per run with the agent's full answer, and the list of what was removed for "without". Summarized in the main README |
 
 ## Run it
 

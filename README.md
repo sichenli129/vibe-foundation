@@ -5,6 +5,11 @@ coding agents. It keeps a project understandable after hundreds of agent
 sessions by giving every fact exactly one home, and by checking that
 mechanically instead of trusting agents to remember.
 
+In a first benchmark on a real project, agents working with its maps used
+**35% fewer input tokens** (34% lower cost) and answered **12 of 12**
+questions correctly, against 8 of 12 without them
+([details and limits](#does-it-save-tokens-a-first-measurement)).
+
 It is for heavy, long-running projects. It is deliberately too much structure
 for small scripts.
 

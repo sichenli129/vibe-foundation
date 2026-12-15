@@ -1,0 +1,20 @@
+{
+  "row": {
+    "task": "T3",
+    "condition": "with",
+    "run": 3,
+    "input_tokens": 5,
+    "cache_creation_tokens": 2662,
+    "cache_read_tokens": 46654,
+    "output_tokens": 495,
+    "cost_usd": 0.0314187,
+    "turns": 3,
+    "seconds": 14.4,
+    "correct": true,
+    "files_changed": 0,
+    "error": false,
+    "total_input_tokens": 49321
+  },
+  "answer": "Found it. The implementation is in:\n\n**File:** `amber_memory/ui/static/js/page_librarian.js`\n\n**Variable:** `draft` (line 9) — a module-level `let draft = \"\"` that persists in the closure across page switches.\n\nIt works in two places:\n- **Line 67:** `input.value = draft;` — when the page renders, the textarea is pre-filled with whatever was in `draft`.\n- **Line 70:** `input.addEventListener(\"input\", () => { draft = input.value; })` — every keystroke saves the current textarea value back into `draft`.\n\nBecause `draft` lives in the IIFE's closure (not in the DOM), it survives page navigation, which tears down and rebuilds the DOM elements on each `render()` call.",
+  "changed": []
+}

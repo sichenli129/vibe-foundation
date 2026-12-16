@@ -125,6 +125,17 @@ of `CLAUDE.md` instead.
 
 ## Used in practice: amberVideo
 
+## Next application: amberPokemon
+
+**amberPokemon** applies vibe-foundation to reinforcement learning for
+Pokémon Champions singles. Each player brings six Pokémon and picks three.
+The first milestone uses random agents to verify local Showdown battles
+and deterministic replay before training begins.
+
+The project keeps experiment configuration, seeds and simulator revisions
+separate from handoff notes. Its testing rules also require checking that
+policies cannot see unrevealed opponent information.
+
 ## What is in here
 
 | Path | Purpose |
